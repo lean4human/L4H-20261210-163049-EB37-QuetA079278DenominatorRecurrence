@@ -16,12 +16,12 @@
         "en": {
           "statement": "Let $b(1)=1$ and define a rational sequence for integer indices $n>1$ by\n\n$$\nb(n)=b(n-1)+\\frac{1}{1+\\frac{1}{b(n-1)}}\n$$\n\nLet $a(n)$ be the positive denominator of $b(n)$ in lowest terms. Quet conjectures that for every integer $m\\ge 2$,\n\n$$\na(m+1)=a(m)^2+\\frac{a(m)^3}{a(m-1)^2}-a(m)a(m-1)^2\n$$\n\nThe quotient is exact, so $a(m-1)^2\\mid a(m)^3$.",
           "title": "Quet’s denominator recurrence conjecture for OEIS A079278",
-          "value": "The recurrence would compute each reduced denominator from the previous two, starting with $a(1)=1$ and $a(2)=2$."
+          "value": "Starting with reduced denominators one and two, the recurrence computes each succeeding reduced denominator from the preceding two."
         },
         "zh": {
           "statement": "令 $b(1)=1$，并对整数下标 $n>1$ 定义有理数列\n\n$$\nb(n)=b(n-1)+\\frac{1}{1+\\frac{1}{b(n-1)}}\n$$\n\n令 $a(n)$ 为 $b(n)$ 写成既约分数时的正分母。Quet 猜想，对每个整数 $m\\ge 2$，都有\n\n$$\na(m+1)=a(m)^2+\\frac{a(m)^3}{a(m-1)^2}-a(m)a(m-1)^2\n$$\n\n其中的商为整数，即 $a(m-1)^2\\mid a(m)^3$。",
           "title": "Quet 的 OEIS A079278 既约分母递推猜想",
-          "value": "该递推式可从 $a(1)=1$ 和 $a(2)=2$ 出发，只用前两项求出下一项既约分母。"
+          "value": "首两项既约分母分别为一和二。该递推式仅用前两项即可求出下一项既约分母。"
         }
       },
       "source": {
@@ -30,9 +30,9 @@
         ],
         "locator": "A079278, FORMULA (%F), the line beginning “Conjecture (Quet)”. The entry heading (%N) and OFFSET (%O) define the sequence. REFERENCES (%D) credits Leroy Quet on February 14, 2003.",
         "path": "README.md",
-        "prior_credit": "Leroy Quet proposed the recurrence. N. J. A. Sloane recorded it in OEIS A079278. Trureturing’s fixed Lean theorem proves the identity for all $m\\ge 2$ and certifies that the quotient is an integer.",
-        "revision": "f3dada009eb6e4be1adb7c7089904b04e154274a",
-        "sha256": "7847ddde2777599f627df1a8797791bde8edc60cf10f1531f570f3e09f6cb54d"
+        "prior_credit": "Leroy Quet proposed the recurrence. N. J. A. Sloane recorded it in OEIS A079278. Trureturing’s fixed Lean theorem proves the identity at every index from two onward and certifies that the quotient is an integer.",
+        "revision": "442018cb100838aeb6189c215e43e5dc982a0628",
+        "sha256": "0c38c1c5f3c43c76d25efb8b510e6ada9c4beb95a1961ce6da68615c711417bb"
       },
       "state": "preparing",
       "target_digest": "ac44b2d0745d3907f5e0ccc5c030046d5b325ba809809554c658027c708e794f"
