@@ -24,6 +24,30 @@
           "value": "首两项既约分母分别为一和二。该递推式仅用前两项即可求出下一项既约分母。"
         }
       },
+      "review": {
+        "boundary_cases": "At current index two, the predecessor is one and the successor is three. The auxiliary value at zero never enters a source recurrence or theorem instance.",
+        "correspondence": {
+          "conclusion": "At every eligible index, the target requires the full equality for the next denominator and the exact divisibility of the quotient occurring in it.",
+          "correspondence": "The same positive reduced denominators occur in the same powers and at the same three indices. Exactness follows from the source equality, and positivity of the left side rules out truncated subtraction.",
+          "definitions": "The Lean function has the stated rational seed and step. Its rational denominator projection supplies the positive integers that form the OEIS sequence.",
+          "hypotheses": "The Lean lower bound is two on the current natural index, which ranges over exactly the integer indices used in the source conjecture.",
+          "reviewer": "site-review-5WFmffd5dsOmPCCUfUDNOabWlLkPD0rDq0oKBlA6hHI",
+          "scope": "The source question is the original A079278 formula conjecture. The complete formal resolution is credited separately to the fixed Trureturing declaration.",
+          "source_statement": "The heading of OEIS A079278 fixes the iteration and denominator sequence. The formula credited to Quet gives the complete recurrence from current index two onward."
+        },
+        "dependencies": "The target imports Mathlib for rational and natural arithmetic. The prepared solution points to the fixed Trureturing definition and theorem as a separate proof dependency.",
+        "domains": "The iteration takes natural indices and returns rationals. The indices constrained in the theorem are precisely the source indices, and denominator arithmetic uses natural numbers.",
+        "evidence": {
+          "audit_sha256": "ff5d010e3b96c1c2190a594fe40231101217c5781c5fc0a9e17feaca8f4124dc",
+          "owner_pull_request": 1,
+          "proposal_sha256": "be07d7f942fe662545886ec5a2ec974c3f022a2d3d4470b1fc0feedb90019d59"
+        },
+        "nonvacuity": "The iteration starts at the positive rational one and its step preserves positivity, keeping both divisions defined in ordinary rational arithmetic. The index two is admissible.",
+        "preparer": "site-publication-442018cb100838aeb6189c215e43e5dc982a0628",
+        "reviewer": "site-review-5WFmffd5dsOmPCCUfUDNOabWlLkPD0rDq0oKBlA6hHI",
+        "source_sha256": "0c38c1c5f3c43c76d25efb8b510e6ada9c4beb95a1961ce6da68615c711417bb",
+        "target_digest": "ac44b2d0745d3907f5e0ccc5c030046d5b325ba809809554c658027c708e794f"
+      },
       "source": {
         "authors": [
           "Leroy Quet"
@@ -34,7 +58,7 @@
         "revision": "442018cb100838aeb6189c215e43e5dc982a0628",
         "sha256": "0c38c1c5f3c43c76d25efb8b510e6ada9c4beb95a1961ce6da68615c711417bb"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "ac44b2d0745d3907f5e0ccc5c030046d5b325ba809809554c658027c708e794f"
     }
   }
