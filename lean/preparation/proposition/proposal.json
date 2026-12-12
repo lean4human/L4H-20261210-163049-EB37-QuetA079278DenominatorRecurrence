@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $b(1)=1$ and define a rational sequence for integer indices $n>1$ by\n\n$$\nb(n)=b(n-1)+\\frac{1}{1+\\frac{1}{b(n-1)}}\n$$",
+      "id": "rational-iteration",
+      "lean_fragment": "def quetA079278Iterate : ℕ → ℚ\n  | 0 => 0\n  | 1 => 1\n  | n + 2 => quetA079278Iterate (n + 1) + 1 / (1 + 1 / quetA079278Iterate (n + 1))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The OEIS sequence starts at index $1$. The Lean definition assigns $b(0)=0$ to give a value at every natural number. All three indices in the conjecture are positive.",
+      "id": "zero-index-extension",
+      "lean_fragment": "def quetA079278Iterate : ℕ → ℚ\n  | 0 => 0\n  | 1 => 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $a(n)$ be the positive denominator of $b(n)$ in lowest terms. Quet conjectures that for every integer $m\\ge 2$,",
+      "id": "index-and-reduced-denominators",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ m : ℕ, 2 ≤ m →\n    (quetA079278Iterate (m - 1)).den ^ 2 ∣ (quetA079278Iterate m).den ^ 3 ∧\n      (quetA079278Iterate (m + 1)).den =",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The quotient is exact, so $a(m-1)^2\\mid a(m)^3$.",
+      "id": "exact-division",
+      "lean_fragment": "(quetA079278Iterate (m - 1)).den ^ 2 ∣ (quetA079278Iterate m).den ^ 3 ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $a(n)$ be the positive denominator of $b(n)$ in lowest terms. Quet conjectures that for every integer $m\\ge 2$,\n\n$$\na(m+1)=a(m)^2+\\frac{a(m)^3}{a(m-1)^2}-a(m)a(m-1)^2\n$$\n\nThe quotient is exact, so $a(m-1)^2\\mid a(m)^3$.",
+      "id": "denominator-recurrence",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ m : ℕ, 2 ≤ m →\n    (quetA079278Iterate (m - 1)).den ^ 2 ∣ (quetA079278Iterate m).den ^ 3 ∧\n      (quetA079278Iterate (m + 1)).den =\n        (quetA079278Iterate m).den ^ 2 +\n          (quetA079278Iterate m).den ^ 3 / (quetA079278Iterate (m - 1)).den ^ 2 -\n          (quetA079278Iterate m).den * (quetA079278Iterate (m - 1)).den ^ 2",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-442018cb100838aeb6189c215e43e5dc982a0628",
+  "reading": {
+    "en": {
+      "contribution": "The formal statement starts at current index two. It records the full recurrence and requires that the square of the preceding denominator divide the cube of the current denominator.",
+      "credit": "Leroy Quet proposed the conjecture on February 14, 2003. N. J. A. Sloane recorded it in OEIS A079278. Trureturing later supplied the formal proof of the recurrence and the exactness of its quotient.",
+      "motivation": "The rational iteration produces a sequence of positive reduced denominators. Quet’s recurrence determines each new denominator from the preceding two, starting with one and two.",
+      "statement": "Let $b(1)=1$ and define a rational sequence for integer indices $n>1$ by\n\n$$\nb(n)=b(n-1)+\\frac{1}{1+\\frac{1}{b(n-1)}}\n$$\n\nLet $a(n)$ be the positive denominator of $b(n)$ in lowest terms. Quet conjectures that for every integer $m\\ge 2$,\n\n$$\na(m+1)=a(m)^2+\\frac{a(m)^3}{a(m-1)^2}-a(m)a(m-1)^2\n$$\n\nThe quotient is exact, so $a(m-1)^2\\mid a(m)^3$.",
+      "title": "Quet’s denominator recurrence conjecture for OEIS A079278"
+    },
+    "zh": {
+      "contribution": "形式化命题从当前下标二起给出完整的分母递推式，并明确要求前一项分母的平方整除当前分母的立方。",
+      "credit": "Leroy Quet 于二〇〇三年二月十四日提出猜想，N. J. A. Sloane 编录于 OEIS A079278。Trureturing 后来形式化证明了递推等式及其中商的整除性。",
+      "motivation": "有理数迭代产生一列正的既约分母。Quet 的递推式以一和二为首两项，仅用相邻的前两项即可求出下一项分母。",
+      "statement": "令 $b(1)=1$，并对整数下标 $n>1$ 定义有理数列\n\n$$\nb(n)=b(n-1)+\\frac{1}{1+\\frac{1}{b(n-1)}}\n$$\n\n令 $a(n)$ 为 $b(n)$ 写成既约分数时的正分母。Quet 猜想，对每个整数 $m\\ge 2$，都有\n\n$$\na(m+1)=a(m)^2+\\frac{a(m)^3}{a(m-1)^2}-a(m)a(m-1)^2\n$$\n\n其中的商为整数，即 $a(m-1)^2\\mid a(m)^3$。",
+      "title": "Quet 的 OEIS A079278 既约分母递推猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-163049-EB37-QuetA079278DenominatorRecurrence",
+  "review_scope": {
+    "boundary_cases": "At current index two, the predecessor is one and the successor is three. The auxiliary value at zero never enters a source recurrence or theorem instance.",
+    "correspondence": {
+      "conclusion": "At every eligible index, the target requires the full equality for the next denominator and the exact divisibility of the quotient occurring in it.",
+      "correspondence": "The same positive reduced denominators occur in the same powers and at the same three indices. Exactness follows from the source equality, and positivity of the left side rules out truncated subtraction.",
+      "definitions": "The Lean function has the stated rational seed and step. Its rational denominator projection supplies the positive integers that form the OEIS sequence.",
+      "hypotheses": "The Lean lower bound is two on the current natural index, which ranges over exactly the integer indices used in the source conjecture.",
+      "reviewer": "site-review-5WFmffd5dsOmPCCUfUDNOabWlLkPD0rDq0oKBlA6hHI",
+      "scope": "The source question is the original A079278 formula conjecture. The complete formal resolution is credited separately to the fixed Trureturing declaration.",
+      "source_statement": "The heading of OEIS A079278 fixes the iteration and denominator sequence. The formula credited to Quet gives the complete recurrence from current index two onward."
+    },
+    "dependencies": "The target imports Mathlib for rational and natural arithmetic. The prepared solution points to the fixed Trureturing definition and theorem as a separate proof dependency.",
+    "domains": "The iteration takes natural indices and returns rationals. The indices constrained in the theorem are precisely the source indices, and denominator arithmetic uses natural numbers.",
+    "nonvacuity": "The iteration starts at the positive rational one and its step preserves positivity, keeping both divisions defined in ordinary rational arithmetic. The index two is admissible.",
+    "preparer": "site-publication-442018cb100838aeb6189c215e43e5dc982a0628",
+    "reviewer": "site-review-5WFmffd5dsOmPCCUfUDNOabWlLkPD0rDq0oKBlA6hHI",
+    "source_sha256": "0c38c1c5f3c43c76d25efb8b510e6ada9c4beb95a1961ce6da68615c711417bb",
+    "target_digest": "ac44b2d0745d3907f5e0ccc5c030046d5b325ba809809554c658027c708e794f"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Leroy Quet"
+    ],
+    "locator": "A079278, FORMULA (%F), the line beginning “Conjecture (Quet)”. The entry heading (%N) and OFFSET (%O) define the sequence. REFERENCES (%D) credits Leroy Quet on February 14, 2003.",
+    "path": "README.md",
+    "prior_credit": "Leroy Quet proposed the recurrence. N. J. A. Sloane recorded it in OEIS A079278. Trureturing’s fixed Lean theorem proves the identity at every index from two onward and certifies that the quotient is an integer.",
+    "revision": "442018cb100838aeb6189c215e43e5dc982a0628",
+    "sha256": "0c38c1c5f3c43c76d25efb8b510e6ada9c4beb95a1961ce6da68615c711417bb"
+  },
+  "source_digest": "0c38c1c5f3c43c76d25efb8b510e6ada9c4beb95a1961ce6da68615c711417bb",
+  "sources": {
+    "README.md": {
+      "sha256": "0c38c1c5f3c43c76d25efb8b510e6ada9c4beb95a1961ce6da68615c711417bb"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef quetA079278Iterate : ℕ → ℚ\n  | 0 => 0\n  | 1 => 1\n  | n + 2 => quetA079278Iterate (n + 1) + 1 / (1 + 1 / quetA079278Iterate (n + 1))\n\ndef wishpool_target_prop : Prop :=\n  ∀ m : ℕ, 2 ≤ m →\n    (quetA079278Iterate (m - 1)).den ^ 2 ∣ (quetA079278Iterate m).den ^ 3 ∧\n      (quetA079278Iterate (m + 1)).den =\n        (quetA079278Iterate m).den ^ 2 +\n          (quetA079278Iterate m).den ^ 3 / (quetA079278Iterate (m - 1)).den ^ 2 -\n          (quetA079278Iterate m).den * (quetA079278Iterate (m - 1)).den ^ 2\n",
+    "state": "preparing",
+    "target_digest": "ac44b2d0745d3907f5e0ccc5c030046d5b325ba809809554c658027c708e794f"
+  },
+  "target_id": "proposition"
+}

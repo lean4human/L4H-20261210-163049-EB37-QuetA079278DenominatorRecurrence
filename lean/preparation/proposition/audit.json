@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The first recursive branch reads the value at one. Its value at two is three halves, agreeing with the OEIS example.",
+      "clause": "rational-iteration",
+      "conclusion": "The branch at one gives the required seed, and the branch at each later index gives the preceding rational plus the reciprocal of one plus its reciprocal.",
+      "definitions": "The domain is the natural numbers and the codomain is the rationals. The two nested divisions in the recursive step are rational operations.",
+      "dependencies": "The target uses natural-number indexing and rational addition and division from Mathlib. The fixed upstream file supplies the same recursive equations.",
+      "hypotheses": "The recursive branch for an index two or greater reads only the immediately preceding value. A positive preceding value gives a positive next value and keeps both rational divisors nonzero.",
+      "nonvacuity": "The seed is the positive rational one, and a recursive step adds a positive rational to a positive predecessor. The source iteration is defined at every positive index.",
+      "quantifiers": "The source fixes the first rational value and applies the recursive equation at every integer index greater than one.",
+      "scope_and_credit": "These are the defining equations in the heading of the OEIS entry recorded by N. J. A. Sloane. They define the sequence used in Quet’s conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At the first permitted current index, the previous index is one and the following index is three. The zero branch never enters an iteration or a denominator in the conjecture.",
+      "clause": "zero-index-extension",
+      "conclusion": "The extra branch gives a total Lean function and leaves each rational value at a source index governed by the OEIS seed and recursive equation.",
+      "definitions": "The added value at index zero is rational zero. The separate seed at index one and the recursion from index two keep the positive part of the definition intact.",
+      "dependencies": "The extension uses the natural-number domain and a rational zero literal. The indexing guard appears explicitly in the frozen proposition.",
+      "hypotheses": "The theorem assumes that the current index is at least two. This makes the previous, current and following indices all positive.",
+      "nonvacuity": "Two is an admissible current index, and the three denominators in its instance are the first three terms printed in the entry.",
+      "quantifiers": "The OEIS definition covers every positive natural index. The Lean function also has a value at zero so it is defined on all natural numbers.",
+      "scope_and_credit": "The zero branch is a formalization choice shared by the frozen target and the pinned Trureturing definition. The OEIS offset records the source start at one.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At the lower bound the indices are one, two and three. The OEIS data give denominators one, two and ten at those indices.",
+      "clause": "index-and-reduced-denominators",
+      "conclusion": "The conclusion uses the reduced denominators at the previous, current and following indices of the same rational iteration.",
+      "definitions": "For any relevant index the rational denominator projection returns its positive reduced denominator, giving the integer sequence denoted by the source.",
+      "dependencies": "Mathlib supplies the positive normalized denominator of a rational and natural-number order. No additional premise is imposed on sequence values.",
+      "hypotheses": "The lower bound prevents the predecessor from reaching zero or being affected by natural-number subtraction. The iteration itself is fixed by its seed and step.",
+      "nonvacuity": "The lower bound admits two and every subsequent natural index. The positive denominator projection is available for each rational in the iteration.",
+      "quantifiers": "Every natural current index at least two is covered. These indices are exactly the integers at least two in Quet’s formula.",
+      "scope_and_credit": "Quet’s conjecture has this universal index bound. Sloane’s OEIS entry supplies the denominator convention and lists the initial values.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At the first current index the divisor is one, the square of the first denominator. Its division into the cube of two is exact.",
+      "clause": "exact-division",
+      "conclusion": "The first conjunct states that the previous squared denominator divides the current cubed denominator. Thus Lean natural division gives the exact quotient in the second conjunct.",
+      "definitions": "The left argument of natural divisibility is the square of the previous reduced denominator. Its right argument is the cube of the current one.",
+      "dependencies": "Natural divisibility certifies the exactness of the natural quotient. The pinned upstream theorem supplies the divisibility conjunct directly.",
+      "hypotheses": "The divisor is positive because it is the square of a positive reduced denominator. The original equation forces an integral quotient because every other term is an integer.",
+      "nonvacuity": "Both operands come from positive reduced denominators, so the divisibility condition expresses a genuine exact division with a nonzero divisor.",
+      "quantifiers": "The exactness condition is included at every current index in the stated range, with the same lower bound as the recurrence.",
+      "scope_and_credit": "The exactness follows from Quet’s written equality in ordinary arithmetic. Trureturing’s theorem makes the same obligation explicit as a conjunct.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At current index two the positive denominator on the left is ten. On the right the square is four, the exact quotient is eight and the subtracted product is two.",
+      "clause": "denominator-recurrence",
+      "conclusion": "The following denominator equals the current denominator squared plus the current denominator cubed divided by the previous denominator squared, minus the current denominator times that previous square.",
+      "definitions": "Each occurrence of a denominator is the positive denominator of the rational iterate at the indicated index. The additions, powers, division and subtraction of these denominators are natural-number operations.",
+      "dependencies": "The fixed theorem gives both conjuncts and its subtraction argument bounds the subtracted product. The solution identifies the two rational sequences before applying that theorem.",
+      "hypotheses": "The current index is at least two. The preceding conjunct certifies exact division, and the equality to a positive denominator precludes truncation to zero by natural subtraction.",
+      "nonvacuity": "The initial denominators give a valid first instance, and the target requires the same identity at all higher indices of the fixed iteration.",
+      "quantifiers": "There is one unconditional conclusion at every fixed natural index satisfying the lower bound. In particular, the equality is required alongside exact divisibility.",
+      "scope_and_credit": "This is the complete denominator conjecture that Leroy Quet proposed. The result at the pinned Trureturing commit proves it in the stated direction.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "be07d7f942fe662545886ec5a2ec974c3f022a2d3d4470b1fc0feedb90019d59",
+  "repository": "lean4human/L4H-20261210-163049-EB37-QuetA079278DenominatorRecurrence",
+  "reviewer_operation": "site-review-5WFmffd5dsOmPCCUfUDNOabWlLkPD0rDq0oKBlA6hHI",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The complete external question is the formula attributed to Leroy Quet in OEIS A079278. The frozen manuscript retains the rational seed, the step at every later index, the positive reduced denominator and the universal recurrence from current index two onward. The exact-division conjunct follows from the original integer-valued equality. The index guard keeps the totalizing zero branch outside every theorem instance. The fixed Trureturing declaration proves both conjuncts for the very same iteration and index bound.",
+  "source_digest": "0c38c1c5f3c43c76d25efb8b510e6ada9c4beb95a1961ce6da68615c711417bb",
+  "target_id": "proposition"
+}
